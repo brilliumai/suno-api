@@ -4,6 +4,15 @@ on:
     push:
         branches:
             - main
+        # ENG-3976: config-only changes don't rebuild or redeploy prod. A real deploy needs a code,
+        # package or Dockerfile change, or a manual run (with Dave's OK).
+        paths-ignore:
+            - '**.md'
+            - 'socket.yml'
+            - '.npmrc'
+            - '.github/dependabot.yml'
+            - '.github/workflows/**'
+            - '.github/ISSUE_TEMPLATE/**'
     workflow_dispatch:
 
 jobs:

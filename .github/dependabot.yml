@@ -1,0 +1,42 @@
+# ENG-3976 (ENG-3913): cooldown holds back brand-new releases for 7 days (matches min-release-age in
+# .npmrc). Security updates are not delayed by cooldown.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      open-pull-requests-limit: 5
+      cooldown:
+          default-days: 7
+      labels:
+          - dependencies
+      ignore:
+          # Major version updates (Next.js 14 → 15 and the like) are planned by hand
+          - dependency-name: '*'
+            update-types: ['version-update:semver-major']
+      groups:
+          minor-and-patch:
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
+          # One grouped PR with every available security fix; a person reviews and merges it
+          security-fixes:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      open-pull-requests-limit: 5
+      cooldown:
+          default-days: 7
+      labels:
+          - dependencies
+          - ci
